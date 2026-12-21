@@ -99,9 +99,11 @@ load_pubkey(int type, const char *file)
 	es384_pk_t *es384_pk = NULL;
 	rs256_pk_t *rs256_pk = NULL;
 	eddsa_pk_t *eddsa_pk = NULL;
+#if defined(HAVE_OPENSSL_MLDSA)
 	mldsa44_pk_t *mldsa44_pk = NULL;
 	mldsa65_pk_t *mldsa65_pk = NULL;
 	mldsa87_pk_t *mldsa87_pk = NULL;
+#endif
 	void *pk = NULL;
 
 	switch (type) {
@@ -145,6 +147,7 @@ load_pubkey(int type, const char *file)
 		pk = eddsa_pk;
 		EVP_PKEY_free(pkey);
 		break;
+#if defined(HAVE_OPENSSL_MLDSA)
 	case COSE_MLDSA44:
 		if ((pkey = read_evp_pkey(file)) == NULL)
 			errx(1, "read_evp_pkey");
@@ -175,6 +178,7 @@ load_pubkey(int type, const char *file)
 		pk = mldsa87_pk;
 		EVP_PKEY_free(pkey);
 		break;
+#endif
 	default:
 		errx(1, "invalid type %d", type);
 	}

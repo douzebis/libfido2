@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
+#if defined(HAVE_OPENSSL_MLDSA)
 #include <openssl/core_names.h>
 #include <openssl/evp.h>
 
@@ -338,3 +339,4 @@ mldsa87_pk_decode(const cbor_item_t *item, mldsa87_pk_t *k)
 {
 	return mldsa_pk_decode(item, k->body, sizeof(k->body));
 }
+#endif

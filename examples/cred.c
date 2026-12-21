@@ -35,7 +35,11 @@ static const unsigned char user_id[32] = {
 static void
 usage(void)
 {
+#if defined(HAVE_OPENSSL_MLDSA)
 	fprintf(stderr, "usage: cred [-t es256|es384|rs256|eddsa|mldsa44|mldsa65|mldsa87] [-k pubkey] "
+#else
+	fprintf(stderr, "usage: cred [-t es256|es384|rs256|eddsa] [-k pubkey] "
+#endif
 	    "[-ei cred_id] [-P pin] [-T seconds] [-b blobkey] [-c cred_protect] "
 	    "[-a mode] [-hruv] "
 	    "<device>\n");
@@ -138,6 +142,7 @@ out:
 			    fido_cred_pubkey_ptr(cred),
 			    fido_cred_pubkey_len(cred)) < 0)
 				errx(1, "write_eddsa_pubkey");
+#if defined(HAVE_OPENSSL_MLDSA)
 		} else if (type == COSE_MLDSA44) {
 			if (write_mldsa44_pubkey(key_out,
 			    fido_cred_pubkey_ptr(cred),
@@ -153,6 +158,7 @@ out:
 			    fido_cred_pubkey_ptr(cred),
 			    fido_cred_pubkey_len(cred)) < 0)
 				errx(1, "write_mldsa87_pubkey");
+#endif
 		}
 	}
 

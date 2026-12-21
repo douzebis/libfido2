@@ -585,6 +585,7 @@ fido_assert_verify(const fido_assert_t *assert, size_t idx, int cose_alg,
 	case COSE_EDDSA:
 		ok = eddsa_pk_verify_sig(&dgst, pk, &stmt->sig);
 		break;
+#if defined(HAVE_OPENSSL_MLDSA)
 	case COSE_MLDSA44:
 		ok = mldsa44_pk_verify_sig(&dgst, pk, &stmt->sig);
 		break;
@@ -594,6 +595,7 @@ fido_assert_verify(const fido_assert_t *assert, size_t idx, int cose_alg,
 	case COSE_MLDSA87:
 		ok = mldsa87_pk_verify_sig(&dgst, pk, &stmt->sig);
 		break;
+#endif
 	default:
 		fido_log_debug("%s: unsupported cose_alg %d", __func__,
 		    cose_alg);

@@ -373,6 +373,7 @@ verify_attstmt(const fido_blob_t *dgst, const fido_attstmt_t *attstmt)
 	case COSE_EDDSA:
 		ok = eddsa_verify_sig(dgst, pkey, &attstmt->sig);
 		break;
+#if defined(HAVE_OPENSSL_MLDSA)
 	case COSE_MLDSA44:
 		ok = mldsa44_verify_sig(dgst, pkey, &attstmt->sig);
 		break;
@@ -382,6 +383,7 @@ verify_attstmt(const fido_blob_t *dgst, const fido_attstmt_t *attstmt)
 	case COSE_MLDSA87:
 		ok = mldsa87_verify_sig(dgst, pkey, &attstmt->sig);
 		break;
+#endif
 	default:
 		fido_log_debug("%s: unknown alg %d", __func__, attstmt->alg);
 		break;
@@ -571,6 +573,7 @@ fido_cred_verify_self(const fido_cred_t *cred)
 		ok = eddsa_pk_verify_sig(&dgst, &cred->attcred.pubkey.eddsa,
 		    &cred->attstmt.sig);
 		break;
+#if defined(HAVE_OPENSSL_MLDSA)
 	case COSE_MLDSA44:
 		ok = mldsa44_pk_verify_sig(&dgst, &cred->attcred.pubkey.mldsa44,
 		    &cred->attstmt.sig);
@@ -583,6 +586,7 @@ fido_cred_verify_self(const fido_cred_t *cred)
 		ok = mldsa87_pk_verify_sig(&dgst, &cred->attcred.pubkey.mldsa87,
 		    &cred->attstmt.sig);
 		break;
+#endif
 	default:
 		fido_log_debug("%s: unsupported cose_alg %d", __func__,
 		    cred->attcred.type);

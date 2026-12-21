@@ -387,6 +387,7 @@ fail:
 	return (pkey);
 }
 
+#if defined(HAVE_OPENSSL_MLDSA)
 EVP_PKEY *
 read_mldsa_pubkey(const char *path)
 {
@@ -410,6 +411,7 @@ fail:
 
 	return (pkey);
 }
+#endif
 
 int
 write_eddsa_pubkey(const char *path, const void *ptr, size_t len)
@@ -468,6 +470,7 @@ fail:
 	return (ok);
 }
 
+#if defined(HAVE_OPENSSL_MLDSA)
 int
 write_mldsa44_pubkey(const char *path, const void *ptr, size_t len)
 {
@@ -638,3 +641,4 @@ fail:
 
 	return (ok);
 }
+#endif

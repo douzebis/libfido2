@@ -454,6 +454,7 @@ fail:
 	return (ok);
 }
 
+#if defined(HAVE_OPENSSL_MLDSA)
 int
 write_mldsa44_pubkey(FILE *f, const void *ptr, size_t len)
 {
@@ -567,6 +568,7 @@ fail:
 
 	return (ok);
 }
+#endif
 
 void
 print_cred(FILE *out_f, int type, const fido_cred_t *cred)
@@ -597,6 +599,7 @@ print_cred(FILE *out_f, int type, const fido_cred_t *cred)
 		write_eddsa_pubkey(out_f, fido_cred_pubkey_ptr(cred),
 		    fido_cred_pubkey_len(cred));
 		break;
+#if defined(HAVE_OPENSSL_MLDSA)
 	case COSE_MLDSA44:
 		write_mldsa44_pubkey(out_f, fido_cred_pubkey_ptr(cred),
 		    fido_cred_pubkey_len(cred));
@@ -609,6 +612,7 @@ print_cred(FILE *out_f, int type, const fido_cred_t *cred)
 		write_mldsa87_pubkey(out_f, fido_cred_pubkey_ptr(cred),
 		    fido_cred_pubkey_len(cred));
 		break;
+#endif
 	default:
 		errx(1, "print_cred: unknown type");
 	}
@@ -627,12 +631,14 @@ cose_type(const char *str, int *type)
 		*type = COSE_RS256;
 	else if (strcmp(str, "eddsa") == 0)
 		*type = COSE_EDDSA;
+#if defined(HAVE_OPENSSL_MLDSA)
 	else if (strcmp(str, "mldsa44") == 0)
 		*type = COSE_MLDSA44;
 	else if (strcmp(str, "mldsa65") == 0)
 		*type = COSE_MLDSA65;
 	else if (strcmp(str, "mldsa87") == 0)
 		*type = COSE_MLDSA87;
+#endif
 	else {
 		*type = 0;
 		return (-1);

@@ -29,7 +29,6 @@ list(APPEND FIDO_SOURCES
 	iso7816.c
 	largeblob.c
 	log.c
-	mldsa.c
 	pin.c
 	random.c
 	reset.c
@@ -42,6 +41,10 @@ list(APPEND FIDO_SOURCES
 	u2f.c
 	util.c
 )
+
+if(HAVE_OPENSSL_MLDSA)
+	list(APPEND FIDO_SOURCES mldsa.c)
+endif()
 
 if(FUZZ)
 	list(APPEND FIDO_SOURCES ../fuzz/clock.c)

@@ -33,7 +33,11 @@ static const unsigned char cd[32] = {
 static void
 usage(void)
 {
+#if defined(HAVE_OPENSSL_MLDSA)
 	fprintf(stderr, "usage: assert [-t es256|es384|rs256|eddsa|mldsa44|mldsa65|mldsa87] "
+#else
+	fprintf(stderr, "usage: assert [-t es256|es384|rs256|eddsa] "
+#endif
 	    "[-a cred_id] [-h hmac_secret] [-s hmac_salt] [-P pin] "
 	    "[-T seconds] [-b blobkey] [-puv] <pubkey> <device>\n");
 	exit(EXIT_FAILURE);
@@ -52,9 +56,11 @@ verify_assert(int type, const unsigned char *authdata_ptr, size_t authdata_len,
 	es384_pk_t	*es384_pk = NULL;
 	rs256_pk_t	*rs256_pk = NULL;
 	eddsa_pk_t	*eddsa_pk = NULL;
+#if defined(HAVE_OPENSSL_MLDSA)
 	mldsa44_pk_t	*mldsa44_pk = NULL;
 	mldsa65_pk_t	*mldsa65_pk = NULL;
 	mldsa87_pk_t	*mldsa87_pk = NULL;
+#endif
 	void		*pk;
 	int		 r;
 
@@ -120,6 +126,7 @@ verify_assert(int type, const unsigned char *authdata_ptr, size_t authdata_len,
 		pkey = NULL;
 		break;
 
+#if defined(HAVE_OPENSSL_MLDSA)
 	case COSE_MLDSA44:
 		if ((pkey = read_mldsa_pubkey(key)) == NULL)
 			errx(1, "read_mldsa_pubkey");
@@ -164,6 +171,7 @@ verify_assert(int type, const unsigned char *authdata_ptr, size_t authdata_len,
 		EVP_PKEY_free(pkey);
 		pkey = NULL;
 		break;
+#endif
 
 	default:
 		errx(1, "unknown credential type %d", type);
@@ -217,9 +225,11 @@ verify_assert(int type, const unsigned char *authdata_ptr, size_t authdata_len,
 	es384_pk_free(&es384_pk);
 	rs256_pk_free(&rs256_pk);
 	eddsa_pk_free(&eddsa_pk);
+#if defined(HAVE_OPENSSL_MLDSA)
 	mldsa44_pk_free(&mldsa44_pk);
 	mldsa65_pk_free(&mldsa65_pk);
 	mldsa87_pk_free(&mldsa87_pk);
+#endif
 
 	fido_assert_free(&assert);
 }

@@ -1110,6 +1110,7 @@ cbor_decode_pubkey(const cbor_item_t *item, int *type, void *key)
 			return (-1);
 		}
 		break;
+#if defined(HAVE_OPENSSL_MLDSA)
 	case COSE_MLDSA44:
 		if (mldsa44_pk_decode(item, key) < 0) {
 			fido_log_debug("%s: mldsa44_pk_decode", __func__);
@@ -1128,6 +1129,7 @@ cbor_decode_pubkey(const cbor_item_t *item, int *type, void *key)
 			return (-1);
 		}
 		break;
+#endif
 	default:
 		fido_log_debug("%s: invalid cose_alg %d", __func__, *type);
 		return (-1);
